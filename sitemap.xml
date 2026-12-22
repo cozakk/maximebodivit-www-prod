@@ -50,16 +50,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
   </url>
   <url>
-    <loc>https://www.maximebodivit.com/developpement</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement" />
-  </url>
-  <url>
-    <loc>https://www.maximebodivit.com/developpement/moteur</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/moteur" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/engine" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/moteur" />
+    <loc>https://www.maximebodivit.com/developpement/creation-site-internet</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/website-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
   </url>
   <url>
     <loc>https://www.maximebodivit.com/en/wedding</loc>
@@ -98,16 +92,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
   </url>
   <url>
-    <loc>https://www.maximebodivit.com/en/development</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement" />
-  </url>
-  <url>
-    <loc>https://www.maximebodivit.com/en/development/engine</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/moteur" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/engine" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/moteur" />
+    <loc>https://www.maximebodivit.com/en/development/website-design</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/website-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
   </url>
   <url>
     <loc>https://www.maximebodivit.com/lieux</loc>
