@@ -1,0 +1,43 @@
+# Pas de liste des fichiers quand on ouvre un dossier (/api/, /media-web/...)
+Options -Indexes
+
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirige /index.html (URL tapee ou suivie depuis Google) vers /
+# THE_REQUEST garantit qu'on ne touche pas aux rewrites internes du SPA.
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,10}\s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Clone git d'OVH (deploiement automatique) : dossier .git et fichiers git jamais servis
+RewriteRule (^|/)\.(git|gitignore|gitattributes)(/|$) - [F,L]
+RewriteRule ^api/(config\.local\.php|config\.prod\.php|schema\.sql|seed_admin\.php)$ - [F,L]
+RewriteRule ^media/([a-z0-9-]+)/([0-9]+)-([a-z0-9-]+)\.(avif|webp|jpe?g|png)$ /api/media/view.php?id=$2 [L,QSA,NC]
+
+# Pages pre-rendues au build (scripts/prerender.mjs) : HTML complet de la page servi directement
+# (Google, apercus de partage), l'application prend ensuite le relais. Sans fichier : application classique.
+RewriteCond %{DOCUMENT_ROOT}/_p/index.html -f
+RewriteRule ^$ /_p/index.html [L]
+RewriteCond %{REQUEST_URI} !^/(api|media|admin|_p)/
+RewriteCond %{DOCUMENT_ROOT}/_p/$1.html -f
+RewriteRule ^(.+?)/?$ /_p/$1.html [L]
+
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
+
+# Application installable (PWA) : type du manifeste ; le service worker et la page d'accueil
+# ne sont jamais mis en cache par le navigateur (sinon les mises a jour du site arrivent tard) ; idem pour les pages HTML
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|manifest\.webmanifest)$|\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+SetEnv SMTP_HOST ssl0.ovh.net
+SetEnv SMTP_PORT 465
+SetEnv SMTP_SECURE ssl
+SetEnv SMTP_USER hello@maximebodivit.com

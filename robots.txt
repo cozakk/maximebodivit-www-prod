@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api
+Disallow: /espace-client
+Disallow: /en/client-area
+Disallow: /_p/
+Sitemap: https://www.maximebodivit.com/sitemap.xml

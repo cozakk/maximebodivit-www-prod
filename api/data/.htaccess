@@ -1,0 +1,6 @@
+# Donnees du site (photos envoyees, galeries clients, base SQLite locale) : jamais servies directement.
+# Les fichiers passent uniquement par les scripts PHP (api/media/view.php, api/client/*.php).
+Require all denied
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

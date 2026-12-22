@@ -1,0 +1,7 @@
+# Propres au serveur (posés par FTP ou écrits par PHP), jamais dans git :
+/api/config.prod.php
+/api/config.local.php
+/api/data/*
+!/api/data/.htaccess
+/api/logs/*
+!/api/logs/.htaccess

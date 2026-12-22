@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Genere par scripts/prerender.mjs : pages en francais et en anglais (/en) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.maximebodivit.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/mariage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/mariage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/wedding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/mariage" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/entreprises</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/entreprises" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/business" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/entreprises" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/portfolio" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/portfolio-video</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/portfolio-video" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/video-portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/portfolio-video" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/about" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/developpement</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/developpement/moteur</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/moteur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/engine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/moteur" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/wedding</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/mariage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/wedding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/mariage" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/business</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/entreprises" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/business" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/entreprises" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/portfolio" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/video-portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/portfolio-video" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/video-portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/portfolio-video" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/about" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/development</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/development/engine</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/moteur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/engine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/moteur" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/lieux</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/lieux/manoir-de-prevasy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux/manoir-de-prevasy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues/manoir-de-prevasy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux/manoir-de-prevasy" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/lieux/manoir-de-kerazan</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux/manoir-de-kerazan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues/manoir-de-kerazan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux/manoir-de-kerazan" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/lieux/chateau-de-trevarez</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux/chateau-de-trevarez" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues/chateau-de-trevarez" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux/chateau-de-trevarez" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/lieux/le-roudouic-concarneau</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux/le-roudouic-concarneau" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues/le-roudouic-concarneau" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux/le-roudouic-concarneau" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/coulisses</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/coulisses" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/coulisses" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/venues</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/venues/manoir-de-prevasy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux/manoir-de-prevasy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues/manoir-de-prevasy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux/manoir-de-prevasy" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/venues/manoir-de-kerazan</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux/manoir-de-kerazan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues/manoir-de-kerazan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux/manoir-de-kerazan" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/venues/chateau-de-trevarez</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux/chateau-de-trevarez" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues/chateau-de-trevarez" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux/chateau-de-trevarez" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/venues/le-roudouic-concarneau</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/lieux/le-roudouic-concarneau" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/venues/le-roudouic-concarneau" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/lieux/le-roudouic-concarneau" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/behind-the-scenes</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/coulisses" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/coulisses" />
+  </url>
+</urlset>

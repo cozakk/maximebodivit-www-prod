@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxime Bodivit - Photographe & Vidéaste Mariage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #f39c12;
+            --text-color: #2c3e50;
+            --light-text: #7f8c8d;
+            --background: #ffffff;
+            --light-bg: #f8f9fa;
+            --border-color: #ecf0f1;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topbar {
+            background: #1f2a36;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .topbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .topbar a:hover {
+            color: var(--accent-color);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+
+        .pdf-download-btn {
+            margin-top: 30px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .pdf-download-btn .btn {
+            background: var(--accent-color);
+            border: 2px solid white;
+            font-size: 1rem;
+            padding: 12px 30px;
+        }
+
+        .pdf-download-btn .btn:hover {
+            background: #e67e22;
+            border-color: var(--accent-color);
+        }
+
+        /* Introduction */
+        .intro {
+            padding: 80px 0;
+            background: var(--light-bg);
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section:nth-child(even) {
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Packs Grid */
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .pack-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pack-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .pack-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pack-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pack-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f1f2f6, #dfe4ea);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pack-image::before {
+            /* content: '📸'; */
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .pack-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .pack-description {
+            color: var(--light-text);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .pack-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .pack-features li {
+            padding: 8px 0;
+            color: var(--text-color);
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .pack-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .pack-price {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .pack-price .currency {
+            font-size: 1.2rem;
+            vertical-align: top;
+        }
+
+        /* Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .option-category {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .option-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .option-list {
+            list-style: none;
+        }
+
+        .option-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .option-list li:last-child {
+            border-bottom: none;
+        }
+
+        .option-name {
+            color: var(--text-color);
+        }
+
+        .option-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .option-desc {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .option-price {
+            color: var(--secondary-color);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* Video Section */
+        .video-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
+            color: white;
+        }
+
+        .video-section h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .video-section p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-card a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .packs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pack-card {
+                padding: 30px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .header {
+                padding: 60px 0 40px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .pack-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="container">
+            <a href="https://www.maximebodivit.com" target="_blank" rel="noopener noreferrer">
+                &larr; Retour au site web
+            </a>
+            <span>www.maximebodivit.com</span>
+        </div>
+    </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1>Maxime Bodivit</h1>
+                <p class="subtitle">Photographe & Vidéaste - Brochure de Mariage</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <a href="mailto:hello@maximebodivit.com">hello@maximebodivit.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <a href="tel:+33617859084">06 17 85 90 84</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>🌐</span>
+                        <a href="https://www.maximebodivit.com" target="_blank">www.maximebodivit.com</a>
+                    </div>
+                </div>
+                <!-- <div class="pdf-download-btn">
+                    <button onclick="downloadPDF()" class="btn">
+                        📄 Télécharger version PDF
+                    </button>
+                </div> -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Introduction -->
+    <section class="intro reveal">
+        <div class="container">
+            <h2>Capturer vos moments les plus précieux</h2>
+            <p>Depuis 2017, je suis à mon compte en tant qu'auto-entrepreneur. Passionné depuis tout petit, j'ai toujours adoré photographier et filmer pour raconter des histoires. Aujourd'hui, j'accompagne une grande diversité de projets, dont les mariages et bien d'autres événements, avec enthousiasme et professionnalisme.</p>
+        </div>
+    </section>
+
+    <!-- Packs Photo -->
+    <section class="section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Packs Photo</h2>
+                <p>Des formules adaptées à tous les budgets pour immortaliser votre mariage</p>
+            </div>
+            <div class="packs-grid">
+                <article class="pack-card reveal">
+                    <div class="pack-image">
+                        <img src="images/photos/photo-pack-1.jpg" alt="Pack Essentiel Photo - Exemple de réalisation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <h3 class="pack-title">Pack Essentiel Photo</h3>
+                    <p class="pack-description">Le pack idéal pour capturer les moments essentiels de votre mariage avec élégance et professionnalisme.</p>
+                    <ul class="pack-features">
+                        <li>Présence 8h sur votre journée</li>
+                        <li>Plus de 300 photos retouchées</li>
+                        <!-- <li>Livre photo 20x30cm (20 pages)</li> -->
+                        <!-- <li>Galeries en ligne privées</li> -->
+                        <li>Rendez-vous de préparation</li>
+                        <li>Délai de livraison : 4 semaines</li>
+                    </ul>
+                    <div class="pack-price">
+                        <span class="currency">€</span>1 150
+                    </div>
+                </article>
+
+                <article class="pack-card reveal">
+                    <div class="pack-image">
+                        <img src="images/photos/photo-pack-2.jpg" alt="Pack Premium Photo - Exemple de réalisation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <h3 class="pack-title">Pack Premium Photo</h3>
+                    <p class="pack-description">Une expérience complète pour des souvenirs d'exception, de la préparation jusqu'au dernier danse.</p>
+                    <ul class="pack-features">
+                        <li>Présence 12h sur votre journée</li>
+                        <li>Plus de 300 photos retouchées</li>
+                        <!-- <li>Livre photo 30x40cm (40 pages)</li> -->
+                        <li>Galeries en ligne privées</li>
+                        <li>Shooting couple inclus</li>
+                        <li>Rendez-vous de préparation</li>
+                        <!-- <li>Album numérique personnalisé</li> -->
+                        <li>Délai de livraison : 4 semaines</li>
+                    </ul>
+                    <div class="pack-price">
+                        <span class="currency">€</span>1 420
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packs Vidéo -->
+    <section class="section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Packs Vidéo</h2>
+                <p>Des films cinématographiques qui racontent votre histoire</p>
+            </div>
+            <div class="packs-grid">
+                <article class="pack-card reveal">
+                    <div class="pack-image">
+                        <img src="images/photos/photo-pack-3.jpg" alt="Pack Vidéo Classique - Exemple de réalisation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <h3 class="pack-title">Pack Vidéo Classique</h3>
+                    <p class="pack-description">Un film de mariage élégant qui capture l'essence de votre journée avec des images et sons de qualité professionnelle.</p>
+                    <ul class="pack-features">
+                        <li>Présence 8h sur votre journée</li>
+                        <li>Film de 10-15 minutes</li>
+                        <!-- <li>Teaser de 2-3 minutes</li> -->
+                        <li>Montage professionnel</li>
+                        <!-- <li>Musique libre de droits</li> -->
+                        <li>Vidéo envoyé avec un lien de téléchargement</li>
+                        <li>Rendez-vous de préparation</li>
+                        <li>Délai de livraison : 4 semaines</li>
+                    </ul>
+                    <div class="pack-price">
+                        <span class="currency">€</span>1 290
+                    </div>
+                </article>
+
+                <article class="pack-card reveal">
+                    <div class="pack-image">
+                        <img src="images/photos/photo-pack-4.jpg" alt="Pack Vidéo Cinéma - Exemple de réalisation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <h3 class="pack-title">Pack Vidéo Cinéma</h3>
+                    <p class="pack-description">Une production cinématographique complète avec plusieurs formats pour tous vos besoins.</p>
+                    <ul class="pack-features">
+                        <li>Présence 12h sur votre journée</li>
+                        <li>Film principal 15-20 minutes</li>
+                        <!-- <li>Teaser de 3-4 minutes</li> -->
+                        <!-- <li>Film cérémonie complet</li> -->
+                        <!-- <li>Film discours et toasts</li> -->
+                        <li>Montage professionnel</li>
+                        <li>Vidéo sur Clé USB avec boîte personnalisée</li>
+                        <!-- <li>Musique personnalisée</li> -->
+                        <li>Rendez-vous de préparation</li>
+                        <li>Délai de livraison : 4 semaines</li>
+                    </ul>
+                    <div class="pack-price">
+                        <span class="currency">€</span>1 520
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pack Photo + Vidéo -->
+    <section class="section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pack Photo + Vidéo</h2>
+                <p>La solution complète pour des souvenirs inoubliables</p>
+            </div>
+            <div class="packs-grid">
+                <article class="pack-card reveal">
+                    <div class="pack-image">
+                        <img src="images/photos/photo-pack-5.jpg" alt="Pack Complet Premium - Exemple de réalisation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <h3 class="pack-title">Pack Complet Premium</h3>
+                    <p class="pack-description">L'expérience ultime combinant photographie et vidéographie pour immortaliser chaque instant de votre mariage.</p>
+                    <ul class="pack-features">
+                        <li>Présence 12h sur votre journée</li>
+                        <li>300 photos retouchées</li>
+                        <li>Film principal 8-12 minutes</li>
+                        <!-- <li>Teaser de 3-4 minutes</li> -->
+                        <!-- <li>Livre photo 30x40cm (40 pages)</li> -->
+                        <!-- <li>Shooting couple inclus</li> -->
+                        <li>Montage professionnel</li>
+                        <!-- <li>Musique personnalisée</li> -->
+                        <li>Galeries en ligne privées</li>
+                        <li>Rendez-vous de préparation</li>
+                        <li>Délai de livraison : 4 semaines</li>
+                    </ul>
+                    <div class="pack-price">
+                        <span class="currency">€</span>1 600
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pack Personnalisé -->
+    <section class="section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pack Personnalisé</h2>
+                <p>Créons ensemble la formule qui correspond parfaitement à vos envies</p>
+            </div>
+            <div class="packs-grid">
+                <article class="pack-card reveal">
+                    <div class="pack-image">
+                        <img src="images/photos/photo-pack-6.jpg" alt="Pack Sur Mesure - Exemple de réalisation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <h3 class="pack-title">Pack Sur Mesure</h3>
+                    <p class="pack-description">Un pack entièrement personnalisable selon vos besoins spécifiques, votre budget et vos préférences créatives.</p>
+                    <ul class="pack-features">
+                        <li>Durée personnalisable</li>
+                        <li>Services à la carte</li>
+                        <li>Options supplémentaires disponibles</li>
+                        <li>Conseils personnalisés</li>
+                        <li>Rendez-vous de préparation</li>
+                        <li>Tarification sur devis</li>
+                    </ul>
+                    <div class="pack-price">
+                        <span class="currency">€</span>Sur devis
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Options -->
+    <section class="section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Options Supplémentaires</h2>
+                <p>Personnalisez votre expérience avec nos services additionnels</p>
+            </div>
+            <div class="options-grid">
+                <div class="option-category reveal">
+                    <h3>Options Photo</h3>
+                    <ul class="option-list">
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Shooting couple avant mariage</span>
+                                <span class="option-desc">Séance engagement pour des photos naturelles avant le jour J.</span>
+                            </div>
+                            <span class="option-price">200€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Shooting famille</span>
+                                <span class="option-desc">Portraits de famille dans un lieu de votre choix.</span>
+                            </div>
+                            <span class="option-price">150€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Photos supplémentaires (par 25 pages)</span>
+                                <span class="option-desc">Ajout de pages supplémentaires à l'album.</span>
+                            </div>
+                            <span class="option-price">100€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Retouche avancée (par photo)</span>
+                                <span class="option-desc">Finitions précises pour sublimer une image.</span>
+                            </div>
+                            <span class="option-price">5€</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="option-category reveal">
+                    <h3>Options Vidéo</h3>
+                    <ul class="option-list">
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Drone (prises de vues aériennes)</span>
+                                <span class="option-desc">Plans aériens pour sublimer les lieux et l'ambiance.</span>
+                            </div>
+                            <span class="option-price">150€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Film cérémonie séparé</span>
+                                <span class="option-desc">Montage dédié avec la cérémonie en intégralité.</span>
+                            </div>
+                            <span class="option-price">200€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Film discours complet</span>
+                                <span class="option-desc">Discours et interventions en version longue.</span>
+                            </div>
+                            <span class="option-price">150€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Teaser</span>
+                                <span class="option-desc">Montage court et rythmé (1min à 1min30) pour partager l'essentiel.</span>
+                            </div>
+                            <span class="option-price">150€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Musique personnalisée</span>
+                                <span class="option-desc">Choix musical adapté à votre univers.</span>
+                            </div>
+                            <span class="option-price">100€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Titre en Motion design</span>
+                                <span class="option-desc">Titres animés pour l'ouverture ou les transitions.</span>
+                            </div>
+                            <span class="option-price">Sur devis</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Format Story/Instagram/Autres 1min</span>
+                                <span class="option-desc">Version verticale optimisée réseaux sociaux (1 minute).</span>
+                            </div>
+                            <span class="option-price">120€</span>
+                        </li>
+                        <li>
+                            <div class="option-info">
+                                <span class="option-name">Musique de Droit (à discuter) pour les réseaux sociaux (Vidéo)</span>
+                                <span class="option-desc">Licence musicale adaptée aux usages réseaux sociaux.</span>
+                            </div>
+                            <span class="option-price">Environ 150€</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section reveal">
+    </br>
+        <div class="container">
+            <h2>Découvrez mes réalisations</h2>
+            <p>Plongez dans l'univers de mes films de mariage et laissez-vous porter par l'émotion de ces moments uniques</p>
+            <a href="https://www.youtube.com/playlist?list=PL0RLX75l1YIKzrGYBNvi7k1Ko8WNABAsy" target="_blank" class="btn">
+                📹 Voir les vidéos
+            </a>
+        </div>
+    </br>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section reveal">
+    </br>
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact</h2>
+                <p>Discutons de votre projet et créons ensemble des souvenirs inoubliables</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card reveal">
+                    <h3>📧 Email</h3>
+                    <a href="mailto:hello@maximebodivit.com">hello@maximebodivit.com</a>
+                </div>
+                <div class="contact-card reveal">
+                    <h3>📱 Téléphone</h3>
+                    <a href="tel:+33617859084">06 17 85 90 84</a>
+                </div>
+                <div class="contact-card reveal">
+                    <h3>🌐 Site Web</h3>
+                    <a href="https://www.maximebodivit.com" target="_blank">www.maximebodivit.com</a>
+                </div>
+            </div>
+        </div>
+    </br>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Maxime Bodivit - Photographe & Vidéaste Mariage. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial check
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // PDF Download Function
+        function downloadPDF() {
+            // Show loading message
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '🔄 Génération PDF...';
+            button.disabled = true;
+
+            // Get the full document height
+            const fullHeight = Math.max(
+                document.body.scrollHeight,
+                document.body.offsetHeight,
+                document.documentElement.clientHeight,
+                document.documentElement.scrollHeight,
+                document.documentElement.offsetHeight
+            );
+
+            // Configure options for better full page capture
+            const opt = {
+                margin: [10, 10, 10, 10],
+                filename: 'Maxime_Bodivit_Brochure_Mariage_2026.pdf',
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: { 
+                    scale: 1,
+                    useCORS: true,
+                    allowTaint: true,
+                    letterRendering: true,
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: window.innerWidth,
+                    height: fullHeight,
+                    windowWidth: window.innerWidth,
+                    windowHeight: fullHeight
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait',
+                    compress: true
+                }
+            };
+
+            // Use a different approach - capture the entire page as one image
+            html2canvas(document.body, {
+                scale: 1,
+                useCORS: true,
+                allowTaint: true,
+                letterRendering: true,
+                scrollX: 0,
+                scrollY: 0,
+                width: window.innerWidth,
+                height: fullHeight,
+                windowWidth: window.innerWidth,
+                windowHeight: fullHeight,
+                logging: false,
+                removeContainer: true
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                const pdf = new jsPDF('l', 'mm', 'a4');
+                
+                const imgWidth = 277; // A4 landscape width minus margins
+                const pageHeight = 190; // A4 landscape height minus margins
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                // Add first page
+                pdf.addImage(imgData, 'JPEG', 10, 10, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                // Add additional pages if needed
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'JPEG', 10, position + 10, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                pdf.save('Maxime_Bodivit_Brochure_Mariage_2026.pdf');
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }).catch(err => {
+                console.error('Erreur lors de la génération du PDF:', err);
+                button.innerHTML = originalText;
+                button.disabled = false;
+                alert('Erreur lors de la génération du PDF. Veuillez réessayer.');
+            });
+        }
+    </script>
+</body>
+</html> 
