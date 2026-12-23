@@ -2,6 +2,10 @@
 Options -Indexes
 
 RewriteEngine On
+# Une seule adresse pour Google : maximebodivit.com -> www.maximebodivit.com (l'API et .well-known restent joignables)
+RewriteCond %{HTTP_HOST} ^maximebodivit\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/(api|\.well-known)/
+RewriteRule ^ https://www.maximebodivit.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
@@ -15,6 +19,11 @@ RewriteRule (^|/)\.(git|gitignore|gitattributes)(/|$) - [F,L]
 RewriteRule ^api/(config\.local\.php|config\.prod\.php|schema\.sql|seed_admin\.php)$ - [F,L]
 RewriteRule ^media/([a-z0-9-]+)/([0-9]+)-([a-z0-9-]+)\.(avif|webp|jpe?g|png)$ /api/media/view.php?id=$2 [L,QSA,NC]
 
+# Barre finale : /mariage/ -> /mariage (sauf vrais dossiers et adresses techniques)
+RewriteCond %{REQUEST_URI} !^/(api|admin|sites-demo)/
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9].*?)/+$ /$1 [R=301,L,NC]
+
 # Pages pre-rendues au build (scripts/prerender.mjs) : HTML complet de la page servi directement
 # (Google, apercus de partage), l'application prend ensuite le relais. Sans fichier : application classique.
 RewriteCond %{DOCUMENT_ROOT}/_p/index.html -f
@@ -23,10 +32,17 @@ RewriteCond %{REQUEST_URI} !^/(api|media|admin|_p)/
 RewriteCond %{DOCUMENT_ROOT}/_p/$1.html -f
 RewriteRule ^(.+?)/?$ /_p/$1.html [L]
 
-RewriteCond %{REQUEST_URI} !^/api/
+# Autres pages connues de l'application (admin, espace client, article ou lieu ajoute depuis le dernier deploiement...).
+# Une nouvelle page dans src/App.tsx s'ajoute ici : `npm run seo:verifier` signale les oublis.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+RewriteRule ^(admin(/.*)?|mariage|entreprises|portfolio|portfolio-video|about|contact|coulisses|(blog|lieux|espace-client)(/[^/]+)?|developpement(/creation-site-internet)?)$ /index.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^en(/(wedding|business|portfolio|video-portfolio|about|contact|behind-the-scenes|(blog|venues|client-area)(/[^/]+)?|development(/website-design)?))?$ /index.html [L]
+
+# Toute autre adresse : vraie erreur 404, avec la page « introuvable » du site (404.html, creee au build)
+ErrorDocument 404 /404.html
 
 # Application installable (PWA) : type du manifeste ; le service worker et la page d'accueil
 # ne sont jamais mis en cache par le navigateur (sinon les mises a jour du site arrivent tard) ; idem pour les pages HTML

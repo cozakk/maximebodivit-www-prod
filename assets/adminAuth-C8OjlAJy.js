@@ -1,1 +1,0 @@
-import{W as o,I as t}from"./index-D1S_KyFa.js";const a=o.mode==="dev",n=async()=>{if(!a)return null;const s=await t("/auth/dev-session.php",{});return localStorage.setItem("mb_admin_csrf",s.csrfToken),s};export{n as b,a as i};

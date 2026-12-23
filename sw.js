@@ -3,9 +3,9 @@
    - contenus des pages (api/content/public.php) : version gardee tout de suite, mise a jour en arriere-plan ;
    - code et styles (assets/, fichiers avec empreinte) : gardes une fois pour toutes ;
    - photos : gardees au fur et a mesure (limite de place), affichees hors ligne si deja vues ;
-   - jamais : admin, espace client, statistiques, formulaires (POST), videos. */
+   - jamais : sites de demonstration (/sites-demo/), admin, espace client, statistiques, formulaires (POST), videos. */
 
-const VERSION = 'mb-2026-10-07b'
+const VERSION = 'mb-2026-12-23'
 const SHELL_CACHE = `${VERSION}-shell`
 const STATIC_CACHE = `${VERSION}-static`
 const CONTENT_CACHE = `${VERSION}-content`
@@ -38,6 +38,7 @@ const trim = async (cacheName, max) => {
 }
 
 const isPrivate = (url) =>
+  url.pathname.startsWith('/sites-demo/') ||
   url.pathname.startsWith('/admin') ||
   url.pathname.startsWith('/espace-client') ||
   url.pathname.startsWith('/en/client-area') ||

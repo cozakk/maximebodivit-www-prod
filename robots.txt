@@ -1,6 +1,9 @@
 User-agent: *
 Disallow: /admin
 Disallow: /api
+Allow: /api/content/
+Allow: /api/portfolio/
+Allow: /api/mariage/
 Disallow: /espace-client
 Disallow: /en/client-area
 Disallow: /_p/
