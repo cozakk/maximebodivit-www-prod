@@ -1,0 +1,1 @@
+import{t as n,v as o}from"./index-CASLcgiN.js";const i=(e,s,a)=>{const t=e.indexOf(a);return t>=0&&s[t]?s[t]:a},m=()=>{try{if(sessionStorage.getItem("mb_assistant_used")!=="1")return;sessionStorage.removeItem("mb_assistant_used")}catch{return}n("assistant_quote_sent","",o(window.location.pathname))};export{m as a,i as t};
