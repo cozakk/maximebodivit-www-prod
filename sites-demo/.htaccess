@@ -1,0 +1,26 @@
+# Sites de demonstration (/sites-demo/). Ce fichier remplace les regles de la racine dans ce dossier.
+Options -Indexes
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# /sites-demo/ seul : la page qui presente les demos
+RewriteRule ^$ /developpement/creation-site-internet [R=302,L]
+
+# Pages d'une demo (/restauration/restaurant/carte) : l'index.html de la demo, React affiche la bonne page
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/sites-demo/$1/$2/index.html -f
+RewriteRule ^([a-z0-9-]+)/([a-z0-9-]+)(/.*)?$ /sites-demo/$1/$2/index.html [L]
+
+<IfModule mod_headers.c>
+  # Entreprises fictives : jamais dans Google
+  Header set X-Robots-Tag "noindex, nofollow"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Fichiers avec empreinte dans le nom : gardes un an par le navigateur
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|webp|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
