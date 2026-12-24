@@ -36,10 +36,10 @@ RewriteRule ^(.+?)/?$ /_p/$1.html [L]
 # Une nouvelle page dans src/App.tsx s'ajoute ici : `npm run seo:verifier` signale les oublis.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(admin(/.*)?|mariage|entreprises|portfolio|portfolio-video|about|contact|coulisses|(blog|lieux|espace-client)(/[^/]+)?|developpement(/creation-site-internet)?)$ /index.html [L]
+RewriteRule ^(admin(/.*)?|mariage|entreprises|portfolio|portfolio-video|about|contact|coulisses|mentions-legales|(blog|lieux|espace-client)(/[^/]+)?|developpement(/creation-site-internet)?)$ /index.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^en(/(wedding|business|portfolio|video-portfolio|about|contact|behind-the-scenes|(blog|venues|client-area)(/[^/]+)?|development(/website-design)?))?$ /index.html [L]
+RewriteRule ^en(/(wedding|business|portfolio|video-portfolio|about|contact|behind-the-scenes|legal-notice|(blog|venues|client-area)(/[^/]+)?|development(/website-design)?))?$ /index.html [L]
 
 # Toute autre adresse : vraie erreur 404, avec la page « introuvable » du site (404.html, creee au build)
 ErrorDocument 404 /404.html

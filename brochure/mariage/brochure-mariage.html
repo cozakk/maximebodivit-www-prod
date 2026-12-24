@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maxime Bodivit - Photographe & Vidéaste Mariage</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="fonts/fonts.css">
     <style>
         * {
             margin: 0;
@@ -147,8 +144,15 @@
         .pdf-download-btn .btn {
             background: var(--accent-color);
             border: 2px solid white;
-            font-size: 1rem;
+            font: 500 1rem 'Poppins', sans-serif;
+            color: #1f2a36;
             padding: 12px 30px;
+            cursor: pointer;
+        }
+
+        .pdf-download-btn .btn:disabled {
+            cursor: progress;
+            opacity: 0.75;
         }
 
         .pdf-download-btn .btn:hover {
@@ -597,11 +601,9 @@
                         <a href="https://www.maximebodivit.com" target="_blank">www.maximebodivit.com</a>
                     </div>
                 </div>
-                <!-- <div class="pdf-download-btn">
-                    <button onclick="downloadPDF()" class="btn">
-                        📄 Télécharger version PDF
-                    </button>
-                </div> -->
+                <div class="pdf-download-btn">
+                    <button type="button" id="telecharger-pdf" class="btn">📄 Télécharger en PDF</button>
+                </div>
             </div>
         </div>
     </header>
@@ -685,7 +687,7 @@
                         <!-- <li>Teaser de 2-3 minutes</li> -->
                         <li>Montage professionnel</li>
                         <!-- <li>Musique libre de droits</li> -->
-                        <li>Vidéo envoyé avec un lien de téléchargement</li>
+                        <li>Vidéo envoyée avec un lien de téléchargement</li>
                         <li>Rendez-vous de préparation</li>
                         <li>Délai de livraison : 4 semaines</li>
                     </ul>
@@ -778,7 +780,7 @@
                         <li>Tarification sur devis</li>
                     </ul>
                     <div class="pack-price">
-                        <span class="currency">€</span>Sur devis
+                        Sur devis
                     </div>
                 </article>
             </div>
@@ -979,95 +981,163 @@
             }, 100);
         });
 
-        // PDF Download Function
-        function downloadPDF() {
-            // Show loading message
-            const button = event.target;
-            const originalText = button.innerHTML;
-            button.innerHTML = '🔄 Génération PDF...';
-            button.disabled = true;
+        // Telechargement en PDF. L'outil (html2pdf.js 0.10.1, licence MIT) est heberge a cote de cette page et charge
+        // seulement au clic. La brochure est mise en page dans un cadre cache de largeur fixe : meme PDF sur telephone et ordinateur.
+        const PDF_NOM = 'Maxime_Bodivit_Brochure_Mariage_2026.pdf';
+        const PDF_STYLE = `
+            html, body { width: 794px; overflow: visible !important; opacity: 1 !important; transition: none !important; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .topbar, .pdf-download-btn, .header::before, br { display: none !important; }
+            .header { padding: 56px 0 44px; }
+            .intro, .section, .video-section, .contact-section { padding: 36px 0; background: #fff !important; }
+            .video-section { background: #2c3e50 !important; }
+            .section-title { margin-bottom: 28px; }
+            .contact-grid { margin-top: 0; }
+            .packs-grid, .options-grid { display: block; margin: 0; }
+            .pdf-rang { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 24px; }
+            .pdf-rang > :only-child { grid-column: 1 / -1; }
+            .pack-card, .option-category, .contact-card { box-shadow: none; border: 1px solid #dfe4ea; padding: 26px; }
+            .pack-image { height: 190px; }
+            .pdf-rang > .pack-card:only-child { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-content: start; }
+            .pdf-rang > .pack-card:only-child .pack-image { grid-row: 1 / span 4; height: 330px; margin: 0; }
+            .pack-features li { padding-top: 5px; padding-bottom: 5px; }
+            .option-list li { padding: 8px 0; }
+            .contact-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+            .contact-card { padding: 20px 10px; }
+            .contact-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+            .contact-card a { font-size: 0.8rem; }
+            .pdf-couverture { width: 754px; height: 520px; margin: 28px auto 0; overflow: hidden; border-radius: 15px; }
+            .pdf-couverture img { width: 100%; height: 100%; object-fit: cover; }
+        `;
 
-            // Get the full document height
-            const fullHeight = Math.max(
-                document.body.scrollHeight,
-                document.body.offsetHeight,
-                document.documentElement.clientHeight,
-                document.documentElement.scrollHeight,
-                document.documentElement.offsetHeight
-            );
-
-            // Configure options for better full page capture
-            const opt = {
-                margin: [10, 10, 10, 10],
-                filename: 'Maxime_Bodivit_Brochure_Mariage_2026.pdf',
-                image: { type: 'jpeg', quality: 0.95 },
-                html2canvas: { 
-                    scale: 1,
-                    useCORS: true,
-                    allowTaint: true,
-                    letterRendering: true,
-                    scrollX: 0,
-                    scrollY: 0,
-                    width: window.innerWidth,
-                    height: fullHeight,
-                    windowWidth: window.innerWidth,
-                    windowHeight: fullHeight
-                },
-                jsPDF: { 
-                    unit: 'mm', 
-                    format: 'a4', 
-                    orientation: 'portrait',
-                    compress: true
-                }
-            };
-
-            // Use a different approach - capture the entire page as one image
-            html2canvas(document.body, {
-                scale: 1,
-                useCORS: true,
-                allowTaint: true,
-                letterRendering: true,
-                scrollX: 0,
-                scrollY: 0,
-                width: window.innerWidth,
-                height: fullHeight,
-                windowWidth: window.innerWidth,
-                windowHeight: fullHeight,
-                logging: false,
-                removeContainer: true
-            }).then(canvas => {
-                const imgData = canvas.toDataURL('image/jpeg', 0.95);
-                const pdf = new jsPDF('l', 'mm', 'a4');
-                
-                const imgWidth = 277; // A4 landscape width minus margins
-                const pageHeight = 190; // A4 landscape height minus margins
-                const imgHeight = (canvas.height * imgWidth) / canvas.width;
-                
-                let heightLeft = imgHeight;
-                let position = 0;
-
-                // Add first page
-                pdf.addImage(imgData, 'JPEG', 10, 10, imgWidth, imgHeight);
-                heightLeft -= pageHeight;
-
-                // Add additional pages if needed
-                while (heightLeft >= 0) {
-                    position = heightLeft - imgHeight;
-                    pdf.addPage();
-                    pdf.addImage(imgData, 'JPEG', 10, position + 10, imgWidth, imgHeight);
-                    heightLeft -= pageHeight;
-                }
-
-                pdf.save('Maxime_Bodivit_Brochure_Mariage_2026.pdf');
-                button.innerHTML = originalText;
-                button.disabled = false;
-            }).catch(err => {
-                console.error('Erreur lors de la génération du PDF:', err);
-                button.innerHTML = originalText;
-                button.disabled = false;
-                alert('Erreur lors de la génération du PDF. Veuillez réessayer.');
+        function chargerOutilPdf(fenetre) {
+            return new Promise((ok, erreur) => {
+                const script = fenetre.document.createElement('script');
+                script.src = 'html2pdf.bundle.min.js';
+                script.onload = ok;
+                script.onerror = () => erreur(new Error('Outil PDF introuvable'));
+                fenetre.document.head.appendChild(script);
             });
         }
+
+        // Deux cartes par rangee ; une rangee n'est jamais coupee par un changement de page, un titre reste avec sa premiere rangee
+        function mettreEnPage(doc) {
+            doc.querySelectorAll('.packs-grid, .options-grid').forEach((grille) => {
+                const cartes = [...grille.children];
+                for (let i = 0; i < cartes.length; i += 2) {
+                    const rang = doc.createElement('div');
+                    rang.className = 'pdf-rang pdf-bloc';
+                    rang.append(...cartes.slice(i, i + 2));
+                    grille.appendChild(rang);
+                }
+                const titre = grille.parentElement.querySelector('.section-title');
+                const premier = grille.firstElementChild;
+                if (titre && premier) {
+                    const bloc = doc.createElement('div');
+                    bloc.className = 'pdf-bloc';
+                    premier.classList.remove('pdf-bloc');
+                    bloc.append(titre, premier);
+                    grille.before(bloc);
+                }
+            });
+            doc.querySelectorAll('.video-section, .contact-section, .footer').forEach((bloc) => bloc.classList.add('pdf-bloc'));
+        }
+
+        // L'outil ne sait pas recadrer une image : chaque photo est decoupee aux dimensions de son cadre avant la capture
+        async function preparerPhotos(doc) {
+            const couverture = doc.createElement('div');
+            couverture.className = 'pdf-couverture';
+            const modele = doc.querySelector('img[src$="photo-pack-5.jpg"]');
+            if (modele) {
+                couverture.appendChild(modele.cloneNode());
+                doc.querySelector('.intro .container').appendChild(couverture);
+            }
+            await Promise.all([...doc.images].map(async (image) => {
+                try {
+                    await image.decode();
+                } catch {
+                    return;
+                }
+                const { width, height } = image.getBoundingClientRect();
+                const zoom = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+                const toile = doc.createElement('canvas');
+                toile.width = Math.round(width * 1.5);
+                toile.height = Math.round(height * 1.5);
+                const l = width / zoom;
+                const h = height / zoom;
+                toile.getContext('2d').drawImage(image, (image.naturalWidth - l) / 2, (image.naturalHeight - h) / 2, l, h, 0, 0, toile.width, toile.height);
+                image.src = toile.toDataURL('image/jpeg', 0.92);
+                await image.decode();
+            }));
+        }
+
+        async function creerPdf() {
+            const cadre = document.createElement('iframe');
+            cadre.setAttribute('aria-hidden', 'true');
+            cadre.tabIndex = -1;
+            cadre.style.cssText = 'position:fixed;left:-10000px;top:0;width:1024px;height:1200px;border:0';
+            const page = document.documentElement.cloneNode(true);
+            page.querySelectorAll('script').forEach((script) => script.remove());
+            page.querySelectorAll('img').forEach((image) => image.setAttribute('loading', 'eager'));
+            const base = document.createElement('base');
+            base.href = document.baseURI;
+            page.querySelector('head').prepend(base);
+            const style = document.createElement('style');
+            style.textContent = PDF_STYLE;
+            page.querySelector('head').appendChild(style);
+            try {
+                await new Promise((ok) => {
+                    cadre.onload = ok;
+                    cadre.srcdoc = '<!DOCTYPE html>' + page.outerHTML;
+                    document.body.appendChild(cadre);
+                });
+                const fenetre = cadre.contentWindow;
+                mettreEnPage(fenetre.document);
+                await preparerPhotos(fenetre.document);
+                await fenetre.document.fonts.ready;
+                await chargerOutilPdf(fenetre);
+                // Objets crees dans le cadre : l'outil refuse les tableaux venus d'une autre fenetre
+                const reglages = fenetre.JSON.parse(
+                    JSON.stringify({
+                        margin: [8, 0, 8, 0],
+                        image: { type: 'jpeg', quality: 0.92 },
+                        html2canvas: { scale: 1.5, windowWidth: 1024, logging: false },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+                        pagebreak: { mode: [], avoid: '.pdf-bloc' }
+                    })
+                );
+                return await fenetre
+                    .html2pdf()
+                    .set(reglages)
+                    .from(fenetre.document.body)
+                    .outputPdf('blob');
+            } finally {
+                cadre.remove();
+            }
+        }
+
+        document.getElementById('telecharger-pdf').addEventListener('click', async (event) => {
+            const bouton = event.currentTarget;
+            const texte = bouton.textContent;
+            bouton.textContent = 'Préparation du PDF…';
+            bouton.disabled = true;
+            try {
+                const adresse = URL.createObjectURL(await creerPdf());
+                const lien = document.createElement('a');
+                lien.href = adresse;
+                lien.download = PDF_NOM;
+                document.body.appendChild(lien);
+                lien.click();
+                lien.remove();
+                setTimeout(() => URL.revokeObjectURL(adresse), 60000);
+                bouton.textContent = texte;
+            } catch (erreur) {
+                console.error('PDF :', erreur);
+                bouton.textContent = 'Le PDF n’a pas pu être créé. Réessayer';
+            }
+            bouton.disabled = false;
+        });
     </script>
 </body>
 </html> 

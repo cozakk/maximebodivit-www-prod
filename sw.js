@@ -97,11 +97,6 @@ self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET') return
   const url = new URL(request.url)
-  // Polices Google : gardees pour un affichage identique hors ligne
-  if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
-    event.respondWith(cacheFirst(request, STATIC_CACHE))
-    return
-  }
   if (url.origin !== self.location.origin) return
   if (isPrivate(url)) return
   // Videos (lecture par morceaux) et apercus de brouillon : toujours le reseau

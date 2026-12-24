@@ -58,6 +58,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
   </url>
   <url>
+    <loc>https://www.maximebodivit.com/mentions-legales</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/mentions-legales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/legal-notice" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/mentions-legales" />
+  </url>
+  <url>
     <loc>https://www.maximebodivit.com/en/wedding</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/mariage" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/wedding" />
@@ -98,6 +104,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/mentions-legales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/legal-notice" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/mentions-legales" />
   </url>
   <url>
     <loc>https://www.maximebodivit.com/lieux</loc>
