@@ -40,6 +40,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/portfolio-video" />
   </url>
   <url>
+    <loc>https://www.maximebodivit.com/developpement/creation-site-internet</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/website-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
+  </url>
+  <url>
     <loc>https://www.maximebodivit.com/about</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/about" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/about" />
@@ -50,12 +56,6 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
-  </url>
-  <url>
-    <loc>https://www.maximebodivit.com/developpement/creation-site-internet</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/website-design" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
   </url>
   <url>
     <loc>https://www.maximebodivit.com/en/wedding</loc>
@@ -82,6 +82,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/portfolio-video" />
   </url>
   <url>
+    <loc>https://www.maximebodivit.com/en/development/website-design</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/website-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
+  </url>
+  <url>
     <loc>https://www.maximebodivit.com/en/about</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/about" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/about" />
@@ -92,12 +98,6 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
-  </url>
-  <url>
-    <loc>https://www.maximebodivit.com/en/development/website-design</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/development/website-design" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/developpement/creation-site-internet" />
   </url>
   <url>
     <loc>https://www.maximebodivit.com/lieux</loc>
