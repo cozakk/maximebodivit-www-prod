@@ -18,7 +18,9 @@ $config = [
   'DB_TIMEZONE' => 'UTC',
   'ADMIN_SESSION_NAME' => 'mb_admin',
   'CONTACT_TO' => 'hello@maximebodivit.com',
-  'CONTACT_FROM' => 'no-reply@example.com'
+  'CONTACT_FROM' => 'no-reply@example.com',
+  // En developpement : true envoie aussi les vrais e-mails, sinon ils sont seulement notes dans api/logs/contact.log
+  'MAIL_IN_DEV' => false
 ];
 
 return $config;

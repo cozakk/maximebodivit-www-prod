@@ -66,7 +66,11 @@ $lines[] = "";
 $lines[] = "Message:";
 $lines[] = $message !== '' ? $message : '—';
 
-$subject = 'Nouveau message via le site';
+$subject = match (true) {
+  str_starts_with($project, 'Carte cadeau') => 'Demande de carte cadeau',
+  str_starts_with($project, 'Boutique') => 'Demande de la boutique',
+  default => 'Nouveau message via le site'
+};
 $bodyText = implode("\n", $lines) . "\n";
 
 $env = $config['APP_ENV'] ?? 'prod';
@@ -82,8 +86,11 @@ if ($env !== 'prod') {
     $bodyText
   );
   @file_put_contents($logDir . '/contact.log', $logEntry, FILE_APPEND);
-  send_json(['ok' => true, 'dev' => true]);
-  exit;
+  // Vrai envoi seulement si config.local.php le demande ; les essais automatiques (@exemple.fr) ne partent jamais
+  if (empty($config['MAIL_IN_DEV']) || str_ends_with(strtolower($email), '@exemple.fr')) {
+    send_json(['ok' => true, 'dev' => true]);
+    exit;
+  }
 }
 
 try {

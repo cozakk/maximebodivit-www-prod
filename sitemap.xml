@@ -58,6 +58,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
   </url>
   <url>
+    <loc>https://www.maximebodivit.com/offrir-une-seance-photo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/offrir-une-seance-photo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/gift-a-photo-session" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/offrir-une-seance-photo" />
+  </url>
+  <url>
     <loc>https://www.maximebodivit.com/mentions-legales</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/mentions-legales" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/legal-notice" />
@@ -104,6 +110,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/contact" />
+  </url>
+  <url>
+    <loc>https://www.maximebodivit.com/en/gift-a-photo-session</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.maximebodivit.com/offrir-une-seance-photo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maximebodivit.com/en/gift-a-photo-session" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maximebodivit.com/offrir-une-seance-photo" />
   </url>
   <url>
     <loc>https://www.maximebodivit.com/en/legal-notice</loc>

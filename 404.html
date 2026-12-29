@@ -13,7 +13,8 @@
       (function () {
         var dark = false
         try {
-          var choice = localStorage.getItem('mb_theme')
+          var link = /[?&]theme=(sombre|clair|auto)(&|$)/.exec(location.search)
+          var choice = link ? { sombre: 'dark', clair: 'light', auto: 'auto' }[link[1]] : localStorage.getItem('mb_theme')
           dark = choice === 'dark' || (choice !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
         } catch (e) {}
         if (location.pathname.indexOf('/admin') === 0) dark = false
@@ -83,8 +84,8 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-CsA_LxvJ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D7KJvm_D.css">
+    <script type="module" crossorigin src="/assets/index-BPAs6LWw.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C8RQwkmD.css">
   </head>
   <body class="bg-white text-ink antialiased">
     <div id="root"></div>
